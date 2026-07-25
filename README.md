@@ -1,169 +1,519 @@
-<h1 align="center">Hi 👋, I'm Abhishek Yadav</h1>
+# DOM Manipulation
 
-<h3 align="center">
-🚀 B.Tech CSE Student | Full Stack Developer | Java Programmer | Tech Enthusiast
-</h3>
+## What is the DOM?
 
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=24&pause=1000&center=true&vCenter=true&width=700&lines=Welcome+to+my+GitHub+Profile!;Full+Stack+Developer;Java+%7C+React+%7C+Node.js;Always+Learning+New+Technologies" />
-</p>
+**DOM (Document Object Model)** is a programming interface for HTML documents. It represents the webpage as a tree of objects, allowing JavaScript to access, modify, add, or remove HTML elements dynamically.
 
----
+Example:
 
-## 👨‍💻 About Me
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DOM Example</title>
+</head>
+<body>
+    <h1 id="title">Hello World</h1>
+</body>
+</html>
+```
 
-- 🎓 B.Tech Computer Science & Engineering Student
-- 💻 Passionate about Full Stack Web Development
-- 🌱 Currently learning **React.js, Node.js, Express.js & MySQL**
-- ☕ Solving Data Structures & Algorithms using **Java**
-- 🚀 Building real-world web applications
-- 🏆 Hackathon Participant
-- 🎯 Goal: Become a Software Engineer at a Product-Based Company
+DOM Structure:
 
----
-
-## 🚀 Tech Stack
-
-### Languages
-
-<p>
-<img src="https://skillicons.dev/icons?i=java,js,cpp,html,css" />
-</p>
-
-### Frontend
-
-<p>
-<img src="https://skillicons.dev/icons?i=react,bootstrap,tailwind" />
-</p>
-
-### Backend
-
-<p>
-<img src="https://skillicons.dev/icons?i=nodejs,express" />
-</p>
-
-### Database
-
-<p>
-<img src="https://skillicons.dev/icons?i=mysql" />
-</p>
-
-### Tools
-
-<p>
-<img src="https://skillicons.dev/icons?i=git,github,vscode,postman,figma" />
-</p>
+```
+Document
+│
+└── html
+    ├── head
+    │   └── title
+    └── body
+        └── h1
+```
 
 ---
 
-# 📊 GitHub Statistics
+# Why DOM Manipulation?
 
-<p align="center">
+DOM Manipulation allows JavaScript to:
 
-<img height="170" src="https://github-readme-stats.vercel.app/api?username=abhishekydvtech65&show_icons=true&theme=tokyonight"/>
-
-<img height="170" src="https://streak-stats.demolab.com?user=abhishekydvtech65&theme=tokyonight"/>
-
-</p>
-
----
-
-# 💻 Most Used Languages
-
-<p align="center">
-
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=abhishekydvtech65&layout=compact&theme=tokyonight"/>
-
-</p>
+- Change HTML content
+- Change CSS styles
+- Create new elements
+- Delete elements
+- Handle user events
+- Build interactive websites
 
 ---
 
-# 🏆 GitHub Trophies
+# Selecting Elements
 
-<p align="center">
+## 1. getElementById()
 
-<img src="https://github-profile-trophy.vercel.app/?username=abhishekydvtech65&theme=tokyonight&row=1&column=7"/>
+Selects an element by its ID.
 
-</p>
+```html
+<h1 id="heading">Hello</h1>
+```
 
----
-
-# 📈 Contribution Graph
-
-[![Abhishek's github activity graph](https://github-readme-activity-graph.vercel.app/graph?username=abhishekydvtech65&theme=tokyo-night)](https://github.com/ashutosh00710/github-readme-activity-graph)
-
----
-
-# 🚀 Featured Projects
-
-### 🏥 Queue Management System
-AI-powered queue management solution for hospitals.
-
-### 🌍 Travel Planner
-Responsive travel website with beautiful UI.
-
-### 📋 Kanban Task Board
-Task management application using modern web technologies.
-
-### 🌦 Weather App
-Weather application using REST API integration.
+```javascript
+let element = document.getElementById("heading");
+console.log(element);
+```
 
 ---
 
-# 🏅 Certifications
+## 2. getElementsByClassName()
 
-- IBM – Learn Programming with JavaScript
-- Web Development Fundamentals
-- Hackathon Participation
+Returns an HTMLCollection.
 
----
+```html
+<p class="text">One</p>
+<p class="text">Two</p>
+```
 
-# 🌐 Connect With Me
+```javascript
+let items = document.getElementsByClassName("text");
 
-<p align="left">
-
-<a href="https://www.linkedin.com/in/abhishek-yadav-60965b34a/" target="_blank">
-<img src="https://img.shields.io/badge/LinkedIn-blue?style=for-the-badge&logo=linkedin"/>
-</a>
-
-<a href="https://github.com/abhishekydvtech65" target="_blank">
-<img src="https://img.shields.io/badge/GitHub-black?style=for-the-badge&logo=github"/>
-</a>
-
-</p>
+console.log(items);
+console.log(items[0]);
+```
 
 ---
 
-# 📫 Contact
+## 3. getElementsByTagName()
 
-📧 Email: abhishekydv.tech65@gmail.com
+Returns all elements with the specified tag.
 
-💼 LinkedIn:
-https://www.linkedin.com/in/abhishek-yadav-60965b34a/
-
-🐙 GitHub:
-https://github.com/abhishekydvtech65
+```javascript
+let paragraphs = document.getElementsByTagName("p");
+```
 
 ---
 
-# 👀 Profile Views
+## 4. querySelector()
 
-<p align="left">
-<img src="https://komarev.com/ghpvc/?username=abhishekydvtech65&label=Profile%20Views&color=0e75b6&style=flat"/>
-</p>
+Returns the first matching element.
+
+```javascript
+document.querySelector("#heading");
+
+document.querySelector(".text");
+
+document.querySelector("p");
+```
 
 ---
 
-# 💡 Quote
+## 5. querySelectorAll()
 
-> **"Consistency, curiosity, and continuous learning are the keys to becoming a great software engineer."**
+Returns a NodeList.
+
+```javascript
+let list = document.querySelectorAll(".text");
+```
 
 ---
 
-<h3 align="center">
-⭐ Thank you for visiting my profile! ⭐
-</h3>
+# Changing Content
 
-<p align="center">
-If you like my work, don't forget to ⭐ my repositories.
-</p>
+## innerText
+
+Returns only visible text.
+
+```javascript
+element.innerText = "Welcome";
+```
+
+---
+
+## textContent
+
+Returns all text including hidden text.
+
+```javascript
+element.textContent = "Hello";
+```
+
+---
+
+## innerHTML
+
+Reads or writes HTML.
+
+```javascript
+element.innerHTML = "<b>Bold Text</b>";
+```
+
+---
+
+# Changing Attributes
+
+## getAttribute()
+
+```html
+<img id="img" src="cat.jpg">
+```
+
+```javascript
+let image = document.getElementById("img");
+
+console.log(image.getAttribute("src"));
+```
+
+---
+
+## setAttribute()
+
+```javascript
+image.setAttribute("src", "dog.jpg");
+```
+
+---
+
+## removeAttribute()
+
+```javascript
+image.removeAttribute("src");
+```
+
+---
+
+# Changing Styles
+
+```javascript
+element.style.color = "red";
+
+element.style.backgroundColor = "yellow";
+
+element.style.fontSize = "30px";
+```
+
+---
+
+# Working with Classes
+
+## className
+
+```javascript
+element.className = "container";
+```
+
+---
+
+## classList.add()
+
+```javascript
+element.classList.add("active");
+```
+
+---
+
+## classList.remove()
+
+```javascript
+element.classList.remove("active");
+```
+
+---
+
+## classList.toggle()
+
+```javascript
+element.classList.toggle("dark");
+```
+
+---
+
+## classList.contains()
+
+```javascript
+element.classList.contains("active");
+```
+
+Returns:
+
+```
+true
+false
+```
+
+---
+
+# Creating Elements
+
+```javascript
+let div = document.createElement("div");
+```
+
+---
+
+# Adding Content
+
+```javascript
+div.innerText = "Hello";
+```
+
+---
+
+# Append Elements
+
+## appendChild()
+
+```javascript
+document.body.appendChild(div);
+```
+
+---
+
+## append()
+
+```javascript
+parent.append(child);
+```
+
+Supports multiple nodes.
+
+---
+
+# Insert Before
+
+```javascript
+parent.insertBefore(newElement, existingElement);
+```
+
+---
+
+# Remove Elements
+
+## remove()
+
+```javascript
+element.remove();
+```
+
+---
+
+## removeChild()
+
+```javascript
+parent.removeChild(child);
+```
+
+---
+
+# Replacing Elements
+
+```javascript
+parent.replaceChild(newElement, oldElement);
+```
+
+---
+
+# Parent Traversal
+
+```javascript
+element.parentElement;
+
+element.parentNode;
+```
+
+---
+
+# Child Traversal
+
+```javascript
+parent.children;
+
+parent.firstElementChild;
+
+parent.lastElementChild;
+```
+
+---
+
+# Sibling Traversal
+
+```javascript
+element.nextElementSibling;
+
+element.previousElementSibling;
+```
+
+---
+
+# Event Handling
+
+## onclick
+
+```javascript
+button.onclick = function () {
+    alert("Clicked");
+};
+```
+
+---
+
+## addEventListener()
+
+```javascript
+button.addEventListener("click", function () {
+    alert("Clicked");
+});
+```
+
+---
+
+# Common Events
+
+| Event | Description |
+|--------|-------------|
+| click | Mouse click |
+| dblclick | Double click |
+| mouseover | Mouse enters |
+| mouseout | Mouse leaves |
+| keydown | Key pressed |
+| keyup | Key released |
+| input | Input changes |
+| submit | Form submitted |
+| change | Value changed |
+
+---
+
+# Event Object
+
+```javascript
+button.addEventListener("click", function (event) {
+
+    console.log(event);
+
+});
+```
+
+Useful properties:
+
+```javascript
+event.target
+
+event.type
+
+event.clientX
+
+event.clientY
+```
+
+---
+
+# Prevent Default
+
+```javascript
+form.addEventListener("submit", function (event) {
+
+    event.preventDefault();
+
+});
+```
+
+---
+
+# Event Bubbling
+
+Events propagate from child to parent.
+
+```html
+<div>
+    <button>Click</button>
+</div>
+```
+
+Clicking the button also triggers the div event unless propagation is stopped.
+
+```javascript
+event.stopPropagation();
+```
+
+---
+
+# HTMLCollection vs NodeList
+
+| HTMLCollection | NodeList |
+|---------------|----------|
+| Live collection | Static collection |
+| Returned by getElementsByClassName() | Returned by querySelectorAll() |
+| Updates automatically | Does not update automatically |
+| No forEach() in older browsers | Supports forEach() |
+
+---
+
+# Common DOM Methods
+
+| Method | Purpose |
+|---------|----------|
+| getElementById() | Select by ID |
+| getElementsByClassName() | Select by class |
+| getElementsByTagName() | Select by tag |
+| querySelector() | First matching element |
+| querySelectorAll() | All matching elements |
+| createElement() | Create element |
+| appendChild() | Add child |
+| append() | Append element |
+| remove() | Remove element |
+| removeChild() | Remove child |
+| replaceChild() | Replace child |
+| setAttribute() | Set attribute |
+| getAttribute() | Get attribute |
+| removeAttribute() | Remove attribute |
+
+---
+
+# Mini Example
+
+### HTML
+
+```html
+<button id="btn">Change Text</button>
+
+<h1 id="heading">Hello</h1>
+```
+
+### JavaScript
+
+```javascript
+let button = document.getElementById("btn");
+
+let heading = document.getElementById("heading");
+
+button.addEventListener("click", function () {
+
+    heading.innerText = "Welcome to DOM Manipulation";
+
+    heading.style.color = "blue";
+
+});
+```
+
+---
+
+# Best Practices
+
+- Prefer `querySelector()` and `querySelectorAll()` for flexibility.
+- Use `addEventListener()` instead of inline event handlers.
+- Avoid excessive DOM manipulation inside loops.
+- Cache frequently used DOM elements in variables.
+- Use `classList` instead of modifying `className` directly.
+- Validate user input before updating the DOM.
+- Keep JavaScript separate from HTML whenever possible.
+
+---
+
+# Summary
+
+DOM Manipulation enables JavaScript to create dynamic and interactive web pages by allowing developers to:
+
+- Select elements
+- Modify content
+- Change styles
+- Manage attributes
+- Create and remove elements
+- Navigate the DOM tree
+- Handle user events
+- Build responsive and interactive user interfaces
